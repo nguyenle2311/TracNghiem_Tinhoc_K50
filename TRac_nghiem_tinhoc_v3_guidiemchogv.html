@@ -1,0 +1,541 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Trắc nghiệm Tin học</title>
+<meta name="claude:search" content="Ứng dụng ôn trắc nghiệm môn Tin học theo 6 chương, có 2 bài kiểm tra định kỳ.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5a6470,#9aa5b1);--line:light-dark(#e3e7ec,#2a323b);--card:light-dark(#f5f7f9,#171d23);--y:#a9d3fb;--yi:#0f2347;--navy:light-dark(#14284b,#2c4d8f);--navyt:#ffffff;--sl:light-dark(#3d4b5c,#b7c3d0);--ok:light-dark(#1d7a46,#5fd08e);--okb:light-dark(#e6f5ec,#15301f);--no:light-dark(#b3261e,#ff8a80);--nob:light-dark(#fdecea,#3a1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+.pri{background:var(--navy);color:var(--navyt)}.sec{background:var(--card);border:1px solid var(--line)}.yel{background:var(--y);color:var(--yi)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:12px;min-height:64px;flex-wrap:wrap}
+header h1{font-size:20px;font-weight:800;flex:1}
+header h1 span{background:var(--y);color:var(--yi);padding:2px 8px;border-radius:6px;margin-right:6px}
+#who{color:var(--mute);font-size:14px}
+@media(max-width:600px){header h1{font-size:16px}}
+</style>
+<header><div class="wrap"><h1><span>Tin học</span>Ôn trắc nghiệm theo chương</h1><div id="who"></div><button class="sec" id="logout" hidden style="min-height:36px;padding:4px 14px;font-size:14px">Đăng xuất</button></div></header>
+
+<style>
+#home .hero{background:var(--y);color:var(--yi)}
+#home .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;padding-block:36px;align-items:center}
+#home .hero h2{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em}
+#home .hero p{margin:12px 0 0;font-size:17px;max-width:46ch}
+.namebox{background:#fff;color:#101418;border-radius:16px;padding:18px;display:grid;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.namebox label{font-weight:700;font-size:14px}
+.namebox input{border:1.5px solid #cfd6de;border-radius:10px;padding:10px 12px;font-size:16px;background:#fff;color:#101418}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
+.stats div{background:#f5f7f9;border-radius:10px;padding:8px 10px}
+.stats b{display:block;font-size:22px}.stats small{color:#5a6470;font-size:13px}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:28px}
+.mode{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.mode h3{font-size:22px;font-weight:800}
+#home .hero h2{max-width:16ch}
+.mode p{margin:0;color:var(--mute);font-size:15px}
+.mode .opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;min-height:40px;padding:6px 14px;font-weight:600;font-size:15px}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--navyt);border-color:var(--navy)}
+.mode .go{margin-top:auto}
+.lvl{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;padding-bottom:32px}
+@media(max-width:820px){#home .hero .wrap{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:28px 8px}
+.ch{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.ch .chn{display:inline-block;align-self:flex-start;background:var(--y);color:var(--yi);font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px}
+.ch h3{font-size:21px;font-weight:800;line-height:1.2}
+.ch .meta{margin:0;color:var(--mute);font-size:14px}
+.pg{height:8px;background:var(--card);border-radius:99px;overflow:hidden}.pg i{display:block;height:100%;background:var(--ok)}
+.ch .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.ch .acts .pri{flex:1 1 100%;font-size:17px}
+.ch .acts button:not(.pri){flex:1 1 0;font-size:14px}
+.ch .acts button:disabled{opacity:.45;cursor:default}
+.chs .ch:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:820px){.chs{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+#login{background:var(--y);color:var(--yi);min-height:calc(100vh - 65px);display:grid;align-items:center}
+#login .wrap{width:100%;display:grid;gap:22px;justify-items:center;padding-block:36px;text-align:center}
+#login h2{font-size:clamp(28px,5vw,42px);font-weight:800;letter-spacing:-.02em}
+#login p{margin:0;max-width:44ch}
+#login .namebox{width:100%;max-width:400px;text-align:left}
+#lgErr{color:#b3261e;font-weight:700;font-size:14px;min-height:1.3em;margin:0}
+#login .namebox button{font-size:17px}
+</style>
+<main id="login" hidden>
+  <div class="wrap">
+    <div><h2>Đăng nhập để ôn trắc nghiệm</h2><p style="margin-top:10px">Nhập họ tên và mật khẩu do giáo viên cung cấp để vào làm bài.</p></div>
+    <form class="namebox" id="lgForm" autocomplete="off" novalidate>
+      <label for="lgName">Họ và tên</label>
+      <input id="lgName" autocomplete="name" placeholder="Nhập họ tên của em">
+      <label for="lgCls">Lớp</label>
+      <input id="lgCls" autocomplete="off" placeholder="Nhập lớp của em">
+      <label for="lgPw">Mật khẩu</label>
+      <input id="lgPw" type="password" autocomplete="off" placeholder="Nhập mật khẩu">
+      <p id="lgErr" role="alert" aria-live="polite"></p>
+      <button class="pri" type="submit">Đăng nhập</button>
+    </form>
+  </div>
+</main>
+<main id="home" hidden>
+  <section class="hero"><div class="wrap">
+    <div>
+      <h2>Ôn trắc nghiệm Tin học theo từng chương</h2>
+      <p>Chọn chương em cần ôn để làm toàn bộ câu hỏi của chương đó. Câu hỏi được đánh số từ 1 đến hết và được xáo trộn thứ tự, cả phương án trả lời, mỗi lần làm lại.</p>
+    </div>
+    <div class="namebox">
+      <label for="nm">Họ và tên (để ghi lên kết quả)</label>
+      <input id="nm" autocomplete="name" placeholder="Nhập họ tên của em">
+      <div class="stats">
+        <div><b id="sDone">0</b><small>câu đã làm</small></div>
+        <div><b id="sRate">–</b><small>tỉ lệ đúng</small></div>
+        <div><b id="sWrong">0</b><small>câu cần ôn</small></div>
+      </div>
+    </div>
+  </div></section>
+  <div class="wrap">
+    <div class="chs" id="chs"></div>
+    <p class="note"><b>Ôn tập</b>: chọn đáp án là biết đúng sai ngay. <b>Kiểm tra</b>: có tính giờ, nộp bài mới biết điểm (thang 10). Tiến độ chỉ được lưu trên trình duyệt của máy đang dùng. <button class="sec" id="reset" style="font-weight:600;font-size:14px;min-height:36px;padding:4px 12px;margin-left:6px">Xoá tiến độ trên máy này</button></p>
+  </div>
+</main>
+
+<style>
+#quiz .bar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+#quiz .bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap}
+#qMode{font-weight:800}
+#qProg{flex:1;height:8px;background:var(--card);border-radius:99px;overflow:hidden;min-width:80px}
+#qProg i{display:block;height:100%;background:var(--navy);width:0;transition:width .25s}
+#qTimer{font-weight:800;font-variant-numeric:tabular-nums;background:var(--y);color:var(--yi);padding:4px 10px;border-radius:8px}
+#qCount{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.qcard{padding-block:28px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);margin-bottom:12px}
+.tag.l3{background:var(--y);color:var(--yi);border-color:var(--y)}
+#qCode{margin:0 0 20px;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--y);border-radius:12px;overflow-x:auto;font:500 15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:4;white-space:pre}
+.rv pre{margin:6px 0;padding:10px 12px;background:var(--card);border-radius:10px;overflow-x:auto;font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+#qText{font-size:clamp(20px,2.6vw,26px);font-weight:700;line-height:1.35;margin-bottom:20px}
+.ans{display:grid;gap:10px}
+.ans button{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:500;font-size:17px;line-height:1.4}
+.ans button b{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--card);font-size:15px}
+.ans button:hover:not(:disabled){border-color:var(--navy)}
+.ans button.pick{border-color:var(--navy);background:var(--card)}
+.ans button.pick b{background:var(--navy);color:var(--navyt)}
+.ans button.ok{border-color:var(--ok);background:var(--okb)}.ans button.ok b{background:var(--ok);color:#fff}
+.ans button.no{border-color:var(--no);background:var(--nob)}.ans button.no b{background:var(--no);color:#fff}
+.ans button:disabled{cursor:default;color:var(--ink)}
+#expl{margin-top:16px;border-radius:14px;padding:14px 16px;background:var(--card);border-left:5px solid var(--sl)}
+#expl strong{display:block;margin-bottom:4px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.nav .sp{flex:1}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:22px;padding-bottom:30px}
+#grid button{min-height:40px;padding:0;border-radius:8px;background:var(--card);border:1.5px solid var(--line);font-size:14px;font-weight:600}
+#grid button.done{background:var(--navy);color:var(--navyt);border-color:var(--navy)}
+#grid button.cur{outline:3px solid var(--y);outline-offset:1px}
+.kbd{color:var(--mute);font-size:13px;margin-top:14px}
+@media(max-width:600px){#who{display:none}#qProg{order:5;flex-basis:100%}#quiz .bar .wrap{padding-block:8px;row-gap:6px;min-height:0}#qQuit{min-height:38px;padding:6px 14px}.nav .sp{display:none}.nav button{flex:1}.kbd{display:none}}
+</style>
+<style>
+#expl.good{background:var(--okb);border-left-color:var(--ok)}
+#expl.bad{background:var(--nob);border-left-color:var(--no)}
+#expl strong{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:6px;line-height:1.3}
+#expl.good strong{color:var(--ok)}#expl.bad strong{color:var(--no)}
+#expl .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800}
+#expl.good .ic{background:var(--ok)}#expl.bad .ic{background:var(--no)}
+#expl .why{display:block}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:29;opacity:0;background:rgba(179,38,30,.10);box-shadow:inset 0 0 0 8px var(--no),inset 0 0 110px rgba(179,38,30,.5)}
+#flash.on{animation:flash .8s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.shake{animation:shake .45s}
+@keyframes shake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(4px)}30%,50%,70%{transform:translateX(-8px)}40%,60%{transform:translateX(8px)}}
+</style>
+<main id="quiz" hidden>
+  <div class="bar"><div class="wrap">
+    <span id="qMode"></span><div id="qProg"><i></i></div><span id="qCount"></span><span id="qTimer" hidden></span>
+    <button class="sec" id="qQuit">Thoát</button>
+  </div></div>
+  <div class="wrap qcard">
+    <span class="tag" id="qTag"></span>
+    <div id="qText"></div>
+    <pre id="qCode" hidden><code></code></pre>
+    <div class="ans" id="qAns"></div>
+    <div id="expl" hidden role="status" aria-live="polite"></div>
+    <div class="nav">
+      <button class="sec" id="qPrev">← Câu trước</button>
+      <span class="sp"></span>
+      <button class="yel" id="qSubmit" hidden>Nộp bài</button>
+      <button class="pri" id="qNext">Câu tiếp →</button>
+    </div>
+    <p class="kbd">Phím tắt: A, B, C, D hoặc 1–4 để chọn; Enter để sang câu tiếp.</p>
+    <div id="grid"></div>
+  </div>
+</main>
+
+<style>
+#result .top{background:var(--y);color:var(--yi)}
+#result .top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;padding-block:32px}
+#rScore{font-size:clamp(64px,12vw,112px);font-weight:800;line-height:1;letter-spacing:-.03em}
+#rScore small{font-size:.35em;font-weight:700}
+#rHead{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+#rSub{margin:8px 0 0}
+.lvbars{display:grid;gap:10px;padding-block:24px}
+.lvrow{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:12px;align-items:center;font-weight:600}
+.lvrow .t{height:14px;background:var(--card);border-radius:99px;overflow:hidden}
+.lvrow .t i{display:block;height:100%;background:var(--navy)}
+.lvrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.racts{display:flex;gap:10px;flex-wrap:wrap;padding-bottom:20px}
+#rList h3{font-size:22px;margin:10px 0 12px}
+.rv{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.rv .q{font-weight:700;margin-bottom:6px}
+.rv .y{color:var(--no)}.rv .c{color:var(--ok);font-weight:600}
+.rv .g{color:var(--mute);font-size:15px;margin-top:4px}
+#rFilter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#copied{color:var(--ok);font-weight:700;align-self:center}
+@media(max-width:600px){#result .top .wrap{grid-template-columns:minmax(0,1fr)}.lvrow{grid-template-columns:90px minmax(0,1fr) 60px}}
+</style>
+<main id="result" hidden>
+  <section class="top"><div class="wrap">
+    <div id="rScore"></div>
+    <div><div id="rHead"></div><p id="rSub"></p></div>
+  </div></section>
+  <div class="wrap">
+    <div class="lvbars" id="rLv"></div>
+    <div class="racts">
+      <button class="pri" id="rHome">Về trang chính</button>
+      <button class="sec" id="rAgain">Làm lại</button>
+      <button class="sec" id="rCopy">Sao chép kết quả gửi giáo viên</button>
+      <span id="copied" hidden>Đã sao chép</span>
+      <p id="sent" role="status" style="flex-basis:100%;margin:0;font-weight:700"></p>
+    </div>
+    <div id="rList"></div>
+  </div>
+</main>
+
+<script>
+const DATA = [["Một byte tương đương với bao nhiêu bit?", ["8 bit.", "16 bit.", "32 bit.", "10 bit."], 1, "", "", 1], ["Trước khi rời khỏi phòng máy tính, sinh viên cần làm gì để bảo vệ thiết bị và tuân thủ nội quy sử dụng?", ["Đóng tất cả chương trình, lưu tài liệu và tắt máy đúng cách.", "Tắt màn hình mà không lưu.", "Chỉ cần tắt nút nguồn.", "Đăng nhập tài khoản cá nhân cho người dùng tiếp theo."], 1, "", "", 1], ["CPU có thành phần nào sau đây?", ["Bộ điều khiển, ALU, thanh ghi.", "Bộ nhớ đệm (Cache), Bus điều khiển.", "ROM, RAM, ổ cứng.", "PowerPoint, Excel, Word."], 1, "", "", 1], ["RAM là loại bộ nhớ nào?", ["Truy cập ngẫu nhiên, mất dữ liệu khi tắt nguồn.", "Chỉ đọc và không mất dữ liệu.", "Bộ nhớ ngoài và lưu trữ vĩnh viễn.", "Bộ nhớ đệm, dùng để tăng tốc xử lý."], 1, "", "", 1], ["Trong Microsoft PowerPoint, để chèn một hình ảnh vào slide, bạn sử dụng thao tác nào?", ["Insert → Pictures", "View → Image", "Design → Background", "File → Add Picture"], 1, "", "", 5], ["Trong Microsoft Word, để thay đổi màu chữ của đoạn văn bản, bạn dùng công cụ nào?", ["Home → Font Color.", "Insert → Color.", "View → Highlight.", "Design → Style."], 1, "", "", 3], ["Đâu là ví dụ về phần mềm hệ thống?", ["Windows.", "Microsoft Word.", "Google Chrome.", "Microsoft Excel."], 1, "", "", 1], ["Tổ hợp phím tắt nào dùng để sao chép một tệp tin trong Windows?", ["Ctrl+C.", "Ctrl+V.", "Ctrl+X.", "Ctrl+Z."], 1, "", "", 2], ["Control Panel trong Windows giúp người dùng làm gì?", ["Thiết lập và quản lý hệ thống.", "Vẽ hình ảnh.", "Gửi email.", "Soạn văn bản."], 1, "", "", 2], ["Trong Windows, phím tắt nào dùng để xóa vĩnh viễn một tệp tin mà không đưa vào Recycle Bin?", ["Shift+Delete.", "Ctrl+Delete.", "Alt+Delete.", "Delete."], 1, "", "", 2], ["Để kiểm tra dung lượng ổ đĩa trong Windows, bạn thực hiện thao tác nào?", ["Nhấp chuột phải vào ổ đĩa, chọn Properties.", "Nhấn phím F5 trên ổ đĩa.", "Nhấp đúp vào ổ đĩa.", "Nhấn Ctrl+P trên ổ đĩa."], 1, "", "", 2], ["Tổ hợp phím Ctrl+P trong Windows dùng để làm gì?", ["In nội dung tệp tin.", "Lưu tệp tin.", "Mở tệp tin.", "Xóa tệp tin."], 1, "", "", 2], ["Để tăng cường bảo mật cho máy tính, người dùng nên thường xuyên thực hiện hành động nào sau đây?", ["Cập nhật hệ điều hành và phần mềm bảo mật lên phiên bản mới nhất.", "Xóa toàn bộ dữ liệu trên ổ cứng.", "Tắt phần mềm diệt virus.", "Sử dụng WiFi công cộng không bảo mật."], 1, "", "", 2], ["Khi bạn muốn điều chỉnh âm lượng tổng thể của hệ thống máy tính, bạn có thể tìm thấy cài đặt này ở đâu trong Control Panel?", ["Sound.", "Display.", "Keyboard.", "Mouse."], 1, "", "", 2], ["Máy in có thể kết nối với máy tính thông qua những phương thức nào sau đây?", ["USB, Wi-Fi, Mạng LAN.", "HDMI, VGA.", "Mạng Internet.", "PS/2."], 1, "", "", 2], ["Trong Microsoft Word, phím tắt nào dùng để in đậm văn bản?", ["Ctrl + B.", "Ctrl + I.", "Ctrl + U.", "Ctrl + Z."], 1, "", "", 3], ["Tệp tin Word có phần mở rộng là gì?", [".docx.", ".ppt.", ".xls.", ".pdf."], 1, "", "", 3], ["Trong Microsoft Word, để căn giữa đoạn văn bản trên trang, bạn cần thực hiện thao tác nào sau đây?", ["Home → Paragraph → Center.", "Insert → Paragraph → Align Center.", "View → Paragraph → Center Text.", "File → Align → Center Text."], 1, "", "", 3], ["Để kiểm tra chính tả trong Microsoft Word, bạn thực hiện thao tác nào?", ["Review → Spelling & Grammar.", "Home → Check Spelling.", "Insert → Spell Check.", "File → Proofing."], 1, "", "", 3], ["Khi bạn cần gửi văn bản đã soạn thảo cho nhiều người qua email, bạn đang thực hiện công việc gì?", ["Phân phối văn bản.", "Chỉnh sửa văn bản.", "Định dạng văn bản.", "Tạo văn bản mới."], 1, "", "", 3], ["Để chèn một hàng mới trong Microsoft Excel, bạn thực hiện thao tác nào?", ["Home → nhóm Cell →Insert → Insert Sheet Rows.", "Data → Add Row.", "Insert → New Row.", "View → Insert Row."], 1, "", "", 4], ["Trong Microsoft Excel, để tính tổng tất cả các giá trị số trong một vùng ô, bạn sử dụng hàm nào?", ["SUM.", "AVERAGE.", "COUNT.", "MAX."], 1, "", "", 4], ["Trong Microsoft Excel, để sao chép định dạng từ một ô sang ô khác, bạn sử dụng công cụ nào?", ["Format Painter.", "Copy Format.", "Paste Special.", "Fill Handle."], 1, "", "", 4], ["Để tạo biểu đồ trong Microsoft Excel, bạn thực hiện thao tác nào?", ["Insert → Chart.", "Home → Chart.", "Data → Chart.", "View → Chart."], 1, "", "", 4], ["Trong Microsoft Excel, hàm AVERAGE dùng để làm gì?", ["Tính giá trị trung bình của các ô được chọn.", "Đếm số ô chứa giá trị số.", "Sắp xếp dữ liệu tăng dần.", "Chèn biểu đồ cột."], 1, "", "", 4], ["Tất cả các công thức trong Microsoft Excel bắt đầu bằng ký tự nào?", ["Dấu =", "Dấu +", "Dấu –", "Dấu *"], 1, "", "", 4], ["Để chèn một slide mới trong Microsoft PowerPoint, bạn thực hiện thao tác nào?", ["Home → New Slide.", "Insert → Slide.", "View → Add Slide.", "Design → New Slide."], 1, "", "", 5], ["Trong Microsoft PowerPoint, hiệu ứng chuyển tiếp được thiết lập ở đâu?", ["Transitions.", "Design.", "View.", "File."], 1, "", "", 5], ["Trong Microsoft PowerPoint, để tạo hiệu ứng cho đối tượng, bạn sử dụng Tab nào trên thanh công cụ?", ["Animations.", "View.", "Review.", "Insert."], 1, "", "", 5], ["Trong Microsoft PowerPoint, phím tắt nào dùng để chạy toàn bộ bài thuyết trình?", ["F5.", "F4.", "F6.", "F7."], 1, "", "", 5], ["Bộ mã ASCII được sử dụng để làm gì?", ["Biểu diễn ký tự trong máy tính.", "Mã hóa mạng Internet.", "Phân quyền truy cập.", "Chuyển đổi ảnh số."], 1, "", "", 1], ["Internet là gì?", ["Hệ thống mạng toàn cầu kết nối các tổ chức và cá nhân.", "Mạng nội bộ trong một doanh nghiệp.", "Mạng cục bộ trong một văn phòng.", "Mạng truyền dữ liệu không dây."], 1, "", "", 6], ["Để bảo mật tài khoản email, hành động nào là cần thiết?", ["Sử dụng mật khẩu phức tạp.", "Chia sẻ mật khẩu với đồng nghiệp.", "Không thay đổi mật khẩu định kỳ.", "Sử dụng WiFi công cộng để đăng nhập."], 1, "", "", 6], ["Dịch vụ lưu trữ đám mây của Google có tên là gì?", ["Google Drive.", "Google Mail.", "Google Storage.", "Google Data."], 1, "", "", 6], ["Để đảm bảo an toàn khi lướt web, bạn nên làm gì?", ["Cài đặt phần mềm diệt virus.", "Tải file không rõ nguồn gốc.", "Tắt firewall.", "Không dùng mật khẩu."], 1, "", "", 6], ["Khi muốn xem thông tin cơ bản về hệ thống máy tính như loại bộ xử lý hay dung lượng RAM, bạn vào đâu trong Control Panel?", ["System and Security.", "Network and Internet.", "Hardware and Sound.", "User Accounts."], 1, "", "", 2], ["Mạng LAN là viết tắt của từ nào sau đây?", ["Local Area Network.", "Long Access Node.", "Low Application Network.", "Local Action Net."], 1, "", "", 6], ["Trong mạng máy tính, băng thông được hiểu là gì?", ["Lượng dữ liệu truyền trong một đơn vị thời gian.", "Tên của một loại cáp mạng.", "Độ dài của cáp quang.", "Địa chỉ IP của máy tính."], 1, "", "", 6], ["Khi làm việc với máy tính, cần tuân thủ điều nào để đảm bảo an toàn lao động?", ["Không sử dụng máy tính khi tay ướt.", "Tắt đèn khi sử dụng máy tính.", "Ngồi cách màn hình dưới 20 cm.", "Sử dụng máy tính trong môi trường ẩm ướt."], 1, "", "", 1], ["Phần mềm WinRAR được sử dụng để làm gì?", ["Nén và giải nén tệp tin.", "Tạo bài trình chiếu.", "Chỉnh sửa ảnh.", "Gửi email."], 1, "", "", 2], ["Khi in tài liệu, việc chọn đúng tên máy in là thao tác cần thực hiện ở bước nào?", ["Trước khi nhấn lệnh in.", "Sau khi tài liệu được đóng.", "Khi mở Control Panel.", "Trong lúc tắt máy tính."], 1, "", "", 2], ["Trong Microsoft Word, để lưu tài liệu với tên mới, bạn thực hiện thao tác nào?", ["File → Save As.", "Home → New.", "Insert → Save.", "File → Save."], 1, "", "", 3], ["Khi làm việc với máy tính, bạn cần đảm bảo tư thế ngồi như thế nào để bảo vệ sức khỏe?", ["Ngồi thẳng lưng, mắt cách màn hình từ 50-70cm.", "Ngồi gù lưng, mắt sát màn hình để nhìn rõ hơn.", "Ngồi nghiêng sang một bên để thoải mái.", "Vừa nằm vừa sử dụng máy tính."], 1, "", "", 1], ["Hàm MAX trong Excel cho kết quả là gì?", ["Giá trị lớn nhất trong vùng dữ liệu.", "Tổng tất cả các số.", "Số ô không rỗng.", "Số ký tự dài nhất."], 1, "", "", 4], ["Để làm tròn số thập phân, ta dùng hàm nào trong Excel?", ["ROUND.", "LEN.", "VLOOKUP.", "VALUE."], 1, "", "", 4], ["Trong Excel, để vẽ biểu đồ từ bảng dữ liệu, bạn thực hiện thao tác nào?", ["Chọn dữ liệu → Insert → Chart.", "File → New → Chart.", "View → Add Chart.", "Home → Table."], 1, "", "", 4], ["Muốn lưu bảng tính thành tệp tin PDF, bạn thực hiện thao tác nào?", ["File → Save As → Chọn định dạng PDF.", "Insert → Export File.", "Data → Format File.", "View → Save File."], 1, "", "", 4], ["Để chia sẻ bảng tính Excel qua email, thao tác nào sau đây là hợp lý nhất?", ["Lưu bảng tính và gửi tệp tin đính kèm.", "Sao chép bảng tính vào điện thoại.", "In bảng tính rồi chụp ảnh gửi.", "Dán dữ liệu lên mạng xã hội."], 1, "", "", 4], ["Trong PowerPoint, để chèn tệp tin âm thanh vào slide, bạn thực hiện thao tác nào?", ["Insert → Audio.", "Design → Audio.", "View → Insert Music.", "File → Add Sound."], 1, "", "", 5], ["Trong PowerPoint, để xem trước hiệu ứng hoạt hình đã tạo, bạn chọn lệnh nào?", ["Preview.", "Start Slide Show.", "New Slide.", "Save As."], 1, "", "", 5], ["Trình duyệt web là gì?", ["Phần mềm giúp truy cập và xem các trang web.", "Ứng dụng để tạo bảng tính.", "Công cụ kiểm tra lỗi chính tả.", "Thiết bị lưu trữ dữ liệu."], 1, "", "", 6], ["Khi sử dụng email, người dùng nên tránh điều gì sau đây?", ["Nhấp vào các liên kết lạ trong email không rõ nguồn.", "Đặt mật khẩu mạnh cho tài khoản.", "Kiểm tra chính tả khi soạn thư.", "Đăng xuất khỏi thiết bị công cộng."], 1, "", "", 6], ["Ví dụ nào sau đây là một dạng truyền thông số tức thời?", ["Chat qua ứng dụng Messenger.", "Gửi thư tay.", "Gọi điện thoại bàn.", "Fax văn bản giấy."], 1, "", "", 6], ["Để tránh bị mất thông tin khi sử dụng mạng xã hội, người dùng nên làm gì?", ["Cẩn thận khi chia sẻ thông tin cá nhân.", "Đăng nhập bằng mật khẩu đơn giản.", "Chia sẻ công khai tài khoản ngân hàng.", "Tắt hoàn toàn phần mềm diệt virus."], 1, "", "", 6], ["Vì sao cần sử dụng phần mềm diệt virus và cập nhật thường xuyên?", ["Để bảo vệ hệ thống khỏi các mối đe dọa từ phần mềm độc hại.", "Giúp tăng tốc độ xử lý của CPU.", "Làm giảm dung lượng ổ cứng.", "Giúp máy tính tự động cập nhật phần mềm."], 1, "", "", 2], ["Để phát video trên máy tính, bạn thường sử dụng loại phần mềm nào?", ["Phần mềm phát đa phương tiện.", "Phần mềm xử lý văn bản.", "Phần mềm bảng tính.", "Phần mềm diệt virus."], 1, "", "", 1], ["Mục đích chính của việc chuyển đổi định dạng tệp tin là gì?", ["Đảm bảo tính tương thích với các phần mềm và thiết bị khác nhau.", "Tăng kích thước tệp tin để dễ lưu trữ.", "Thay đổi nội dung của tệp tin.", "Mã hóa tệp tin để bảo mật."], 1, "", "", 1], ["Khi một cơ quan ban hành một công văn, đó là loại văn bản gì?", ["Văn bản hành chính mẫu.", "Thư điện tử cá nhân.", "Tin nhắn trao đổi nội bộ.", "Bài viết blog."], 1, "", "", 3], ["Biểu đồ đường thường được sử dụng để minh họa dữ liệu nào trong Excel?", ["Sự thay đổi của dữ liệu theo thời gian.", "Tỷ lệ phần trăm của các thành phần trong một tổng thể.", "So sánh các giá trị độc lập.", "Phân bố tần suất của dữ liệu."], 1, "", "", 4], ["Đâu là một hình thức truyền thông số phổ biến cho phép người dùng chia sẻ bài viết, hình ảnh và video với cộng đồng?", ["Mạng xã hội.", "Điện thoại cố định.", "Máy fax.", "Máy in."], 1, "", "", 6], ["Để tránh mất dữ liệu khi sử dụng bộ nhớ RAM, người dùng nên làm gì?", ["Lưu dữ liệu vào bộ nhớ ngoài trước khi tắt máy.", "Tăng dung lượng RAM.", "Sử dụng ROM thay cho RAM.", "Không lưu trữ dữ liệu trên RAM."], 2, "", "", 1], ["Lợi ích chính của việc sử dụng mạng máy tính trong tổ chức hoặc doanh nghiệp là gì?", ["Cho phép chia sẻ tài nguyên và dữ liệu giữa các máy tính một cách hiệu quả.", "Làm giảm công suất hoạt động của thiết bị mạng.", "Tăng khả năng làm việc độc lập của từng máy tính.", "Loại bỏ hoàn toàn việc cần cài đặt phần mềm trên máy trạm."], 2, "", "", 6], ["Phần mềm mã nguồn mở (open source) có đặc điểm nào sau đây?", ["Mã nguồn được chia sẻ công khai.", "Phải trả phí bản quyền.", "Không thể chỉnh sửa.", "Không được cộng đồng hỗ trợ."], 2, "", "", 1], ["Để thiết lập múi giờ và ngôn ngữ trong Windows, bạn sử dụng công cụ nào?", ["Control Panel", "WordPad", "Paint", "Notepad"], 2, "", "", 2], ["Khi làm việc với nhiều cửa sổ, tổ hợp phím nào giúp chuyển đổi nhanh giữa các cửa sổ?", ["Alt + Tab", "Ctrl + W", "Ctrl + P", "Shift + A"], 2, "", "", 2], ["Để thêm máy in trong hệ điều hành Windows, bạn vào mục nào trong Control Panel?", ["Devices and Printers.", "Region and Language.", "Power Options.", "Display."], 2, "", "", 2], ["Muốn thay đổi ngôn ngữ bàn phím trong Windows, bạn cần truy cập vào mục nào?", ["Region and Language.", "Network and Sharing Center.", "Ease of Access.", "Taskbar Settings."], 2, "", "", 2], ["Để bảo vệ máy tính khỏi virus, người dùng nên thực hiện hành động nào?", ["Cài đặt phần mềm diệt virus và cập nhật thường xuyên.", "Tắt Windows Update.", "Sử dụng phần mềm không bản quyền.", "Tải tệp tin từ nguồn không rõ ràng."], 2, "", "", 2], ["Trong Microsoft Excel, để định dạng ô số dưới dạng tiền tệ (Currency), bạn cần thực hiện thao tác nào sau đây?", ["Nhấp chuột phải vào ô → chọn Format Cells → Number tab → chọn Currency.", "Home → Number → Accounting.", "Insert → Symbol → Currency.", "Data → Format → Percentage."], 2, "", "", 4], ["Chức năng nào trong Microsoft Word cho phép tạo mục lục tự động?", ["References → Table of Contents.", "Insert → Table of Contents.", "Home → Styles → Contents.", "View → Navigation Pane → Contents."], 2, "", "", 3], ["Để chèn số trang vào tài liệu Microsoft Word, bạn thực hiện thao tác nào?", ["Insert → Page Number.", "Home → Page.", "View → Page Count.", "Review → Numbering."], 2, "", "", 3], ["Để chèn bảng vào tài liệu Microsoft Word, bạn thực hiện thao tác nào?", ["Insert → Table.", "Home → Table.", "View → Insert Table.", "Review → Table."], 2, "", "", 3], ["Để thay đổi kiểu chữ trong Microsoft Word, bạn thực hiện thao tác nào?", ["Home → Font.", "Insert → Text Style.", "View → Font Style.", "Review → Font."], 2, "", "", 3], ["Để đảm bảo tài liệu Microsoft Word có định dạng chuyên nghiệp, bạn nên làm gì?", ["Sử dụng các kiểu định dạng thống nhất.", "Sử dụng nhiều font chữ khác nhau.", "Không kiểm tra chính tả.", "Sao chép nội dung từ nguồn không rõ ràng."], 2, "", "", 3], ["Lợi ích của việc sử dụng Style trong văn bản Microsoft Word là gì?", ["Tạo sự đồng bộ và thuận tiện định dạng lại toàn văn bản.", "Đổi phông chữ nhanh.", "Chuyển trang trình chiếu.", "Thay đổi icon."], 2, "", "", 3], ["Khi chèn bảng vào Microsoft Word, bạn nên làm gì để nội dung rõ ràng hơn?", ["Canh lề, định dạng khung và màu sắc", "Chèn ảnh", "Xoay bảng", "Đóng khung văn bản"], 2, "", "", 3], ["Muốn văn bản hiển thị đúng ngôn ngữ tiếng Việt trong Microsoft Word, người dùng cần:", ["Cài đặt công cụ gõ tiếng Việt và chọn font hỗ trợ Unicode.", "Thay đổi hệ điều hành.", "Sử dụng chuột cảm ứng", "Mở chế độ in đậm ."], 2, "", "", 3], ["Trong Microsoft Word, phím tắt Ctrl+Enter dùng để làm gì?", ["Ngắt trang.", "Chèn bảng.", "In văn bản.", "Lưu tài liệu."], 2, "", "", 3], ["Trong Microsoft Word, “Text Box” được sử dụng để làm gì?", ["Tạo vùng văn bản di động.", "Viết code.", "Vẽ biểu đồ.", "Duyệt web."], 2, "", "", 3], ["Khi mở một tài liệu không rõ nguồn gốc, bạn nên làm gì?", ["Bật chế độ bảo vệ và kiểm tra virus.", "In ngay lập tức.", "Đổi tên tệp tin.", "Lưu lại."], 2, "", "", 6], ["Trong Microsoft Excel, khi dùng hàm IF, điều kiện được đặt ở đâu?", ["Tham số đầu tiên.", "Tham số cuối cùng.", "Ngoài dấu ngoặc.", "Không cần điều kiện."], 2, "", "", 4], ["Để thiết lập lề trang (margins) trước khi in tài liệu trong Microsoft Word, người dùng cần thao tác theo trình tự nào sau đây?", ["Vào tab Layout →nhóm Page Setup → Margins → Chọn kiểu lề phù hợp.", "Vào tab Insert → Page Setup → Margins.", "Vào tab Design → Page Borders → Margins.", "Vào tab View → Zoom → Margins."], 2, "", "", 3], ["Trong Microsoft Excel, để đếm số ô có chứa giá trị số trong một vùng ô, bạn sử dụng hàm nào sau đây?", ["COUNT.", "SUM.", "AVERAGE.", "MAX."], 2, "", "", 4], ["Khi làm việc với bảng tính trong Microsoft Excel, người dùng nên thực hiện thao tác nào sau đây để đảm bảo độ chính xác của dữ liệu và kết quả tính toán?", ["Kiểm tra lại công thức và dữ liệu đã nhập.", "Sao chép công thức từ tệp tin khác mà không kiểm tra.", "Nhập dữ liệu mà không quan tâm đến định dạng ô.", "Sử dụng các hàm mà không hiểu rõ chức năng của chúng."], 2, "", "", 4], ["Khi sao chép một đoạn tài liệu dài từ Internet để đưa vào bài báo cáo của cá nhân, việc làm nào sau đây là đúng trách nhiệm?", ["Ghi rõ nguồn trích dẫn và trình bày lại theo cách hiểu của mình.", "Cắt dán nguyên văn mà không trích nguồn.", "Thay đổi một vài từ và không cần ghi nguồn.", "Tránh hoàn toàn việc dùng Internet."], 2, "", "", 6], ["Cho ô E1 chứa “TIN HOC”, công thức =LEFT(E1,3) trả về kết quả gì?", ["TIN.", "HOC.", "IN H.", "T."], 2, "", "", 4], ["Cho vùng dữ liệu A1 = 5, A2 = 10, A3 = 15. Công thức =SUM(A1:A3) trả về kết quả gì?", ["30.", "25.", "15.", "5."], 2, "", "", 4], ["Trong Microsoft Excel, cột D chứa các giá trị: 7, 10, 12, 7, 15. Công thức =COUNTIF(D1:D5, \">9\") trả về kết quả gì?", ["3.", "2.", "1.", "4."], 2, "", "", 4], ["Để thêm video vào slide trong PowerPoint, bạn thực hiện thao tác nào?", ["Insert → Video.", "Home → Video.", "Design → Media.", "View → Insert Video."], 2, "", "", 5], ["Trong Microsoft PowerPoint, Slide Master được sử dụng để làm gì?", ["Tùy chỉnh định dạng và bố cục cho toàn bộ bài thuyết trình.", "Thêm bảng tính.", "Vẽ sơ đồ mạng.", "Bảo vệ tệp tin."], 2, "", "", 5], ["Trong Microsoft PowerPoint, khi muốn tạo hiệu ứng cho nội dung từng phần, bạn sử dụng công cụ nào?", ["Animation Pane.", "Transitions.", "Slide Master.", "Review."], 2, "", "", 5], ["Cho ô A1 chứa giá trị: =ROUND(23.6789, 2). Kết quả trả về là gì?", ["23.68.", "23.67.", "23.6.", "24."], 2, "", "", 4], ["Trong Microsoft PowerPoint, lệnh nào cho phép trình chiếu từ trang chiếu hiện hành?", ["From Current Slide.", "Custom Slide Show.", "From Beginning.", "Broadcast Slide Show."], 2, "", "", 5], ["Trong Microsoft PowerPoint, loại hiệu ứng hoạt hình nào dùng để nhấn mạnh đối tượng trên trang chiếu?", ["Emphasis.", "Entrance.", "Motion Paths.", "Exit."], 2, "", "", 5], ["Trong trình duyệt web, chức năng nào giúp người dùng lưu và quản lý các trang web thường xuyên truy cập?", ["Bookmark.", "Download.", "Plug-in.", "History."], 2, "", "", 6], ["Khi tải phần mềm từ Internet về máy tính, người dùng nên thực hiện thao tác nào để đảm bảo an toàn thông tin?", ["Kiểm tra nguồn gốc phần mềm và quét virus trước khi cài đặt.", "Tải ngẫu nhiên.", "Bỏ qua hướng dẫn.", "Chạy ngay không cần kiểm tra."], 2, "", "", 6], ["Để bảo vệ dữ liệu cá nhân khi sử dụng dịch vụ đám mây (cloud computing), hành động nào sau đây là quan trọng nhất?", ["Sử dụng mật khẩu mạnh và bật xác thực hai yếu tố.", "Chia sẻ tài khoản đám mây với đồng nghiệp để dễ dàng cộng tác.", "Lưu trữ tất cả dữ liệu nhạy cảm trên đám mây mà không sao lưu.", "Không bao giờ đăng xuất khỏi tài khoản đám mây."], 2, "", "", 6], ["Trong trường hợp bạn muốn tùy chỉnh các cài đặt hiển thị nâng cao như độ phân giải màn hình hoặc hướng màn hình, bạn sẽ tìm thấy các tùy chọn này ở đâu trong Control Panel?", ["Display.", "Programs and Features.", "Network and Sharing Center.", "Power Options."], 2, "", "", 2], ["Trong Control Panel, khi muốn gỡ cài đặt một chương trình, bạn nên làm gì?", ["Vào Programs and Features và chọn Uninstall.", "Nhấn Delete từ biểu tượng ngoài màn hình.", "Chuyển sang chế độ Safe Mode.", "Khởi động lại hệ điều hành."], 2, "", "", 2], ["Để soạn thư mời họp đúng chuẩn hành chính, bạn cần đảm bảo yếu tố nào?", ["Ngắn gọn, lịch sự và có đầy đủ thông tin thời gian, địa điểm.", "Viết nhiều màu sắc cho bắt mắt.", "Chèn hình nền phong cảnh.", "Gửi dưới dạng hình ảnh."], 2, "", "", 3], ["Khi dùng hàm IF trong Excel, cú pháp đúng là gì?", ["=IF(điều kiện, giá trị nếu đúng, giá trị nếu sai).", "=IF(giá trị đúng, điều kiện, giá trị sai).", "=IF(giá trị sai; điều kiện; giá trị đúng).", "=IF(giá trị nếu sai, điều kiện, giá trị nếu đúng)."], 2, "", "", 4], ["Khi tạo văn bản hành chính mẫu, thao tác nào sau đây giúp tiết kiệm thời gian và tăng tính nhất quán?", ["Sử dụng các mẫu văn bản (template) có sẵn.", "Tạo mỗi văn bản từ đầu bằng tay.", "Thay đổi định dạng thường xuyên.", "Sao chép văn bản từ nhiều nguồn khác nhau."], 2, "", "", 3], ["Trong Excel, công thức =INT(8.9) trả về kết quả gì?", ["8.", "9.", "0.9.", "Lỗi."], 2, "", "", 4], ["Để tìm dữ liệu ở cột đầu tiên và trả về giá trị từ cột thứ hai, bạn dùng hàm gì?", ["VLOOKUP.", "HLOOKUP.", "COUNTIF.", "ROUND."], 2, "", "", 4], ["Trong PowerPoint, mục đích của hiệu ứng “Entrance” là gì?", ["Làm đối tượng xuất hiện trên slide.", "Làm đối tượng biến mất.", "Làm đối tượng chuyển động liên tục.", "Tạo màu nền cho slide."], 2, "", "", 5], ["Trong Microsoft PowerPoint, khi bạn muốn điều chỉnh kích thước ảnh đã chèn vào slide mà vẫn giữ nguyên tỷ lệ (không bị méo hình), bạn nên thực hiện thao tác nào?", ["Giữ phím Shift và kéo từ góc ảnh để thay đổi kích thước.", "Kéo bất kỳ cạnh nào của ảnh.", "Dùng chuột phải và chọn Copy.", "Nhấn Delete rồi dán lại ảnh."], 2, "", "", 5], ["Trong PowerPoint, để áp dụng cùng một hiệu ứng cho nhiều đối tượng, bạn nên làm gì?", ["Dùng công cụ Animation Painter.", "Sao chép từng đối tượng.", "Chọn Insert → Copy Format.", "Chèn lại hiệu ứng thủ công từng đối tượng."], 2, "", "", 5], ["Khi tìm kiếm tài liệu học tập trên Internet, thao tác nào sau đây là hiệu quả nhất?", ["Dùng từ khóa cụ thể và đặt trong dấu ngoặc kép.", "Tìm kiếm bằng một chữ cái.", "Lướt trang web ngẫu nhiên.", "Tìm qua mạng xã hội."], 2, "", "", 6], ["Hàm COUNTIF dùng để làm gì trong bảng tính Excel?", ["Đếm số ô thỏa điều kiện.", "Đếm tất cả các ô không trống.", "Tính tổng các ô chứa số.", "Tính số lượng ký tự trong chuỗi."], 2, "", "", 4], ["Trong Microsoft PowerPoint, để người thuyết trình có thể xem ghi chú riêng trong khi trình chiếu, cần sử dụng chế độ nào?", ["Presenter View.", "Reading View.", "Normal View.", "Design View."], 2, "", "", 5], ["Công thức =PROPER(\"nguyen van a\") trả về kết quả nào?", ["Nguyen Van A.", "NGUYEN VAN A.", "nguyen van a.", "van A Nguyen."], 2, "", "", 4], ["Khi trình chiếu PowerPoint, để hiển thị từng ý theo thứ tự, bạn nên dùng hiệu ứng nào?", ["Animation theo từng đoạn.", "Transition toàn slide.", "Slide Master.", "Zoom Slide."], 2, "", "", 5], ["Lý do nên sử dụng dịch vụ lưu trữ đám mây như Google Drive là gì?", ["Truy cập được dữ liệu mọi lúc, mọi nơi.", "Giảm tốc độ mạng Internet.", "Giúp máy tính hoạt động không cần RAM.", "Tăng khả năng xử lý đồ họa."], 2, "", "", 6], ["Khi sử dụng thiết bị CNTT, tại sao phải tuân thủ quy tắc an toàn điện?", ["Để tránh rủi ro cháy nổ, chập mạch và tai nạn lao động.", "Để tăng tốc độ xử lý của thiết bị.", "Để giảm tiếng ồn trong phòng máy.", "Để tránh làm lộ thông tin cá nhân."], 2, "", "", 1], ["Cho ô A1 = “OpenAI”, công thức =RIGHT(A1,2) cho kết quả nào?", ["AI.", "Open.", "O.", "PEN."], 2, "", "", 4], ["Trong PowerPoint, cách hiệu quả nhất để tạo bố cục giống nhau cho nhiều slide là gì?", ["Sử dụng Slide Master.", "Tạo từng slide mới bằng tay.", "Sao chép từng slide.", "Chèn ảnh nền giống nhau."], 2, "", "", 5], ["Muốn lưu bảng tính thành tệp PDF, ta chọn tùy chọn nào?", ["File → Save As → Chọn định dạng PDF.", "Insert → Export File → Chọn định dạng PDF.", "Data → Format File → Chọn định dạng PDF.", "View → Save File → Chọn định dạng PDF."], 2, "", "", 4], ["Để tra cứu một giá trị trong cột đầu tiên của một bảng dữ liệu và trả về một giá trị tương ứng từ cột khác trong cùng hàng, bạn sử dụng hàm nào?", ["VLOOKUP.", "HLOOKUP.", "INDEX.", "MATCH."], 2, "", "", 4], ["Bạn muốn tạo một biểu đồ để hiển thị tỷ lệ phần trăm đóng góp của mỗi loại sản phẩm vào tổng doanh thu. Loại biểu đồ nào phù hợp nhất cho mục đích này?", ["Pie Chart.", "Line Chart.", "Column Chart.", "Area Chart."], 2, "", "", 4], ["Để cắt bỏ một phần không mong muốn của video đã chèn vào PowerPoint, bạn sử dụng công cụ nào?", ["Trim Video.", "Compress Video.", "Resize Video.", "Crop Video."], 2, "", "", 5], ["Trong Microsoft Excel, công thức nào dưới đây sẽ đếm số ô có giá trị lớn hơn 100 trong vùng A1:A10 ?", ["=COUNTIF(A1:A10, \">100\").", "=SUM(A1:A10>100).", "= SUMIF(A1:A10, '>100').", "=COUNT(A1:A10>100)."], 3, "", "", 4], ["Nếu ô A1 chứa “123abc”, công thức =VALUE(A1) sẽ trả về kết quả nào?", ["#VALUE!.", "123.", "abc.", "#REF!."], 3, "", "", 4], ["Khi làm việc với bảng tính chứa dữ liệu quan trọng, người dùng nên làm gì?", ["Sao lưu dữ liệu định kỳ.", "Chỉ lưu trên máy tính cá nhân.", "Chia sẻ qua email không bảo mật.", "Không kiểm tra lỗi công thức."], 3, "", "", 4], ["Một công ty muốn xây dựng một hệ thống mạng nội bộ giúp nhân viên truy cập tài liệu, trao đổi thông tin và sử dụng các ứng dụng nội bộ, nhưng không cho phép người ngoài truy cập từ Internet. Trong trường hợp này, mô hình mạng nào là lựa chọn phù hợp nhất?", ["Intranet.", "Internet.", "Extranet.", "WAN."], 3, "", "", 6], ["Trong Microsoft Excel, đối số thứ ba trong hàm HLOOKUP dùng để làm gì?", ["Xác định số thứ tự hàng trong bảng dữ liệu mà bạn muốn lấy kết quả.", "Là điều kiện tìm kiếm.", "Là phạm vi dữ liệu.", "Là chế độ tìm kiếm chính xác hay gần đúng."], 3, "", "", 4], ["Khi một học sinh cần gửi tài liệu quan trọng qua email và muốn đảm bảo an toàn thông tin, định dạng tệp đính kèm nào là phù hợp nhất?", ["Tệp PDF có đặt mật khẩu bảo vệ.", "Word không chỉnh sửa.", "Ảnh JPEG.", "File nén không mã hóa."], 3, "", "", 6], ["Khi soạn thảo văn bản hành chính nội bộ của cơ quan, trước khi gửi qua email, bạn nên thực hiện thao tác nào sau đây để đảm bảo tính chuyên nghiệp và bảo mật?", ["Kiểm tra kỹ lỗi chính tả, định dạng đúng quy chuẩn và đặt mật khẩu nếu tài liệu cần bảo mật.", "Gửi ngay sau khi gõ xong.", "Sao chép nội dung sang trình chiếu để gửi.", "Đổi tên file thành tên cá nhân."], 3, "", "", 3], ["Để điều chỉnh thời gian chuyển slide tự động trong Microsoft PowerPoint, bạn thực hiện thao tác nào?", ["Transitions → Timing.", "Home → Slide Timing.", "Insert → Timing.", "View → Auto Slide."], 3, "", "", 5], ["Để bài trình chiếu trông chuyên nghiệp hơn khi có quá nhiều font và hiệu ứng lộn xộn, bạn nên làm gì?", ["Sử dụng Slide Master để thống nhất font và hiệu ứng.", "Thêm hình ảnh động.", "Tăng kích thước chữ.", "Sử dụng nhiều template."], 3, "", "", 5], ["Trong Microsoft PowerPoint, để tạo liên kết đến một slide khác trong cùng bài trình chiếu, bạn thực hiện thao tác nào?", ["Chọn Insert → Hyperlink → Place in This Document.", "Chọn Home → Shapes → Action.", "Chọn View → Slide Sorter → Link.", "Chọn Design → Customize → Slide Link."], 3, "", "", 5], ["Trong Microsoft Excel, khi sử dụng tính năng AutoFilter để lọc các học sinh thuộc lớp \"CĐ22\" trong bảng điểm, kết quả hiển thị sẽ như thế nào?", ["Chỉ hiển thị các dòng có giá trị \"CĐ22\" trong cột Lớp, các dòng khác bị ẩn tạm thời.", "Sắp xếp lại toàn bộ dữ liệu.", "Xóa dữ liệu không thuộc lớp “CĐ22”.", "Đổi màu các dòng của lớp “CĐ22”."], 3, "", "", 4], ["Trong Microsoft Excel, nếu bạn chọn ô B2 rồi vào thẻ View → Freeze Panes → Freeze Panes, thì khi cuộn trang tính, điều gì sẽ xảy ra?", ["Hàng 1 và cột A sẽ được cố định và luôn hiển thị.", "Chỉ cột B cố định.", "Chỉ hàng 2 cố định.", "Tất cả các hàng và cột bị khóa."], 3, "", "", 4], ["Trong Microsoft Excel, khi chọn vùng từ ô A1 đến C1 và sử dụng “Merge & Center”, kết quả là gì?", ["Gộp 3 ô thành 1 ô, nội dung căn giữa.", "Nội dung 3 ô được xếp chồng lên nhau.", "3 ô bị xóa, thay bằng ô mới.", "Tạo đường viền đậm giữa 3 ô."], 3, "", "", 4], ["Trong Microsoft Excel, nếu một ô hiển thị lỗi #DIV/0!, điều đó thường xảy ra khi nào?", ["Khi công thức thực hiện phép chia cho số 0 hoặc ô trống.", "Công thức tham chiếu ô không hợp lệ.", "Công thức nhập giá trị không phù hợp.", "Ô chứa giá trị văn bản thay vì số."], 3, "", "", 4], ["Trong Microsoft Word, để ngăn người khác chỉnh sửa nội dung tài liệu, bạn thực hiện thao tác nào sau đây?", ["Vào tab Review → Protect Document.", "Vào tab Home → Lock Document.", "Vào tab Insert → Protect.", "Vào tab File → Secure Document."], 3, "", "", 3], ["Để bảo vệ bản quyền khi chia sẻ văn bản, bạn nên làm gì?", ["Chèn watermark hoặc đặt mật khẩu bảo vệ.", "Đổi tên tệp tin.", "Chuyển thành file PDF.", "Lưu vào USB."], 3, "", "", 3], ["Khi soạn một văn bản dài trong Microsoft Word và muốn tạo mục lục tự động, bạn cần thực hiện thao tác nào sau đây?", ["Áp dụng các kiểu tiêu đề (Heading styles) cho các mục nội dung và sử dụng tab References để tạo mục lục tự động.", "Tạo danh sách thủ công", "Gõ số trang bằng tay", "Chèn mục lục từ PowerPoint"], 3, "", "", 3], ["Trong Windows, bạn muốn thay đổi thiết lập khởi động mặc định cho phần mềm, cần truy cập mục nào?", ["System Configuration (msconfig).", "Device Manager.", "Control Panel → Keyboard.", "File Explorer."], 3, "", "", 2], ["Khi sử dụng mạng LAN tại doanh nghiệp, cách nào sau đây giúp tăng tính bảo mật mà không làm gián đoạn kết nối?", ["Cấu hình tường lửa nội bộ kết hợp phân quyền truy cập.", "Ngắt toàn bộ kết nối Internet khi không dùng.", "Dùng phần mềm diệt virus mỗi giờ.", "Chỉ sử dụng mạng không dây (WiFi)."], 3, "", "", 6], ["Bạn đang biên soạn một tài liệu hướng dẫn kỹ thuật dài và cần đảm bảo người đọc có thể dễ dàng di chuyển giữa các phần. Ngoài mục lục, tính năng nào giúp tăng cường khả năng điều hướng trong tài liệu điện tử?", ["Sử dụng Hyperlinks và Bookmarks cho các tiêu đề và phần quan trọng.", "Chỉ sử dụng các tiêu đề in đậm.", "Thêm nhiều hình ảnh minh họa không liên quan.", "Giới hạn số lượng trang của tài liệu."], 3, "", "", 3], ["Khi định dạng tệp tin trình chiếu để trình bày ở máy khác, người dùng nên chọn định dạng nào để hạn chế lỗi font?", ["PDF hoặc PPSX.", "PPTX.", "DOCX.", "MP4."], 3, "", "", 5], ["Khi trình chiếu bị giật hình và trễ hiệu ứng, nguyên nhân có thể là gì?", ["File chứa quá nhiều hiệu ứng hoạt hình nặng.", "Tốc độ mạng chậm.", "Độ phân giải màn hình cao.", "Dùng ổ cứng SSD."], 3, "", "", 5], ["Một nhân viên soạn thông báo nhưng bị lỗi căn chỉnh. Cách chỉnh nhanh toàn bộ văn bản cho đồng nhất là gì?", ["Sử dụng Styles hoặc chức năng Format Painter.", "Nhấn Enter ở đầu mỗi dòng.", "Tô đậm toàn bộ nội dung.", "Tạo bảng trong Word."], 3, "", "", 3], ["Trong Microsoft PowerPoint, khi bạn chèn nhiều hình và muốn căn chỉnh các hình đó phân bố đều theo chiều ngang, bạn cần thực hiện thao tác nào sau đây?", ["Chọn các hình → vào thẻ Format → chọn Align → chọn Distribute Horizontally", "Vào thẻ Home → Paste → Align Center", "Vào thẻ View → bật Gridlines → chọn Arrange", "Vào thẻ Design → Slide Size"], 3, "", "", 5], ["Tính năng nào cải thiện khả năng tiếp cận slide cho người khiếm thị?", ["Độ tương phản cao và mô tả nội dung bằng âm thanh.", "Dùng font nghệ thuật và nhiều hiệu ứng.", "Dùng hình nền nhiều màu sắc.", "Viết nội dung toàn bộ bằng CAPS LOCK."], 3, "", "", 5], ["Khi bị mất kết nối mạng, nhưng bạn vẫn muốn truy cập nội dung web đã mở trước đó, thao tác phù hợp là gì?", ["Duyệt web ở chế độ Offline hoặc mở từ bộ nhớ cache.", "Tải lại trang bằng F5.", "Đổi sang trình duyệt khác.", "Reset lại router."], 3, "", "", 6], ["Để so sánh mức tăng trưởng doanh thu giữa các tháng bằng biểu đồ, dạng biểu đồ nào phù hợp nhất?", ["Column Chart.", "Line Chart.", "Pie Chart.", "Area Chart."], 3, "", "", 4], ["Khi sử dụng hàm IF lồng nhau để phân loại học lực, người dùng cần chú ý điều gì?", ["Thứ tự điều kiện từ cao xuống thấp để tránh sai kết quả.", "Phải dùng dấu phẩy giữa các điều kiện.", "Không được lồng quá 1 hàm IF.", "Viết điều kiện bằng tiếng Việt."], 3, "", "", 4], ["Nền tảng mạng xã hội nào dưới đây phù hợp nhất để xây dựng hồ sơ cá nhân chuyên nghiệp và kết nối với nhà tuyển dụng?", ["LinkedIn", "TikTok", "Instagram", "Twitter"], 3, "", "", 6], ["Khi bạn muốn in một bảng tính Excel có nhiều trang và muốn lặp lại hàng tiêu đề ở đầu mỗi trang in, bạn sẽ thiết lập điều này ở đâu?", ["Page Layout → Print Titles → Rows to repeat at top.", "Print → Settings → Repeat Header Row.", "File → Print → Print Options.", "View → Page Break Preview."], 3, "", "", 4]];
+</script>
+<canvas id="fx" aria-hidden="true"></canvas><div id="flash" aria-hidden="true"></div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const L = 'ABCD', LV = {1:'Dễ',2:'Trung bình',3:'Khó'}, MODE = {practice:'Ôn tập', exam:'Kiểm tra', wrong:'Ôn câu sai'};
+const CH = {1:'Hiểu biết về công nghệ thông tin cơ bản', 2:'Sử dụng máy tính cơ bản', 3:'Xử lý văn bản cơ bản', 4:'Sử dụng bảng tính cơ bản', 5:'Sử dụng trình chiếu cơ bản', 6:'Sử dụng Internet cơ bản'};
+const RM = ['','I','II','III','IV','V','VI'];
+const T = {7:{name:'Kiểm tra định kỳ 1', max:3, range:'I – III'}, 8:{name:'Kiểm tra định kỳ 2', max:5, range:'I – V'}, 9:{name:'Ôn tổng', max:6, range:'I – VI'}};
+const chName = c => T[c] ? T[c].name : 'Chương ' + RM[c];
+const testPool = t => Q.filter(q => q.ch <= T[t].max);
+const testCard = t => `<div class="ch"><span class="chn">${T[t].name}</span><h3>Tổng hợp chương ${T[t].range}</h3>
+  <p class="meta">50 câu ngẫu nhiên từ ${testPool(t).length} câu · tính điểm thang 10</p>
+  <div class="acts"><button class="pri" data-a="test" data-c="${t}">Làm bài kiểm tra · ${examMin(50)} phút</button></div></div>`;
+const Q = DATA.map((r,i) => ({id:i+1, q:r[0], a:r[1], w:r[2], g:r[3], c:r[4]||'', ch:r[5]}));
+const byCh = c => Q.filter(q => q.ch === c);
+const examMin = n => Math.ceil(n*0.75);
+const KEY = 'onTapTinHoc.v1';
+let S = {name:'', done:{}, wrong:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+let run = null, tick = null, last = null, authed = false;
+try { authed = sessionStorage.getItem('thAuth') === '1'; } catch(e) {}
+const PW = 'NDMyMVRI';
+
+function home(){
+  clearInterval(tick); run = null; cancelAnimationFrame(fxRaf); try { $('#fx').getContext('2d').clearRect(0,0,9999,9999); } catch(e) {}
+  $('#logout').hidden = !authed;
+  if (!authed || !S.cls) {
+    $('#home').hidden = true; $('#quiz').hidden = true; $('#result').hidden = true; $('#login').hidden = false;
+    $('#who').textContent = ''; $('#lgName').value = S.name || ''; $('#lgCls').value = S.cls || ''; $('#lgPw').value = ''; $('#lgErr').textContent = '';
+    window.scrollTo(0,0); return;
+  }
+  $('#login').hidden = true;
+  $('#home').hidden = false; $('#quiz').hidden = true; $('#result').hidden = true;
+  $('#nm').value = S.name || '';
+  $('#who').textContent = S.name ? 'Xin chào, ' + S.name : '';
+  const d = Object.values(S.done), n = d.length, ok = d.filter(x => x).length;
+  $('#sDone').textContent = n + '/' + Q.length;
+  $('#sRate').textContent = n ? Math.round(ok/n*100) + '%' : '–';
+  $('#sWrong').textContent = Object.keys(S.wrong).length;
+  $('#chs').innerHTML = Object.keys(CH).map(k => {
+    const c = Number(k), qs = byCh(c), n = qs.length;
+    const lv = w => qs.filter(q => q.w === w).length;
+    const dn = qs.filter(q => q.id in S.done).length, ok = qs.filter(q => S.done[q.id]).length;
+    const wr = qs.filter(q => q.id in S.wrong).length;
+    return `<div class="ch"><span class="chn">Chương ${RM[c]}</span><h3>${esc(CH[c])}</h3>
+      <p class="meta">${n} câu · ${lv(1)} Dễ · ${lv(2)} Trung bình · ${lv(3)} Khó</p>
+      <div class="pg" role="img" aria-label="Đã làm ${dn} trên ${n} câu"><i style="width:${dn/n*100}%"></i></div>
+      <p class="meta">Đã làm ${dn}/${n}${dn ? ' · đúng ' + ok : ''}</p>
+      <div class="acts"><button class="pri" data-a="practice" data-c="${c}">Ôn tập chương ${RM[c]}</button>
+      <button class="yel" data-a="exam" data-c="${c}">Kiểm tra · ${examMin(n)} phút</button>
+      <button class="sec" data-a="wrong" data-c="${c}" ${wr ? '' : 'disabled'}>Câu sai (${wr})</button></div></div>`;
+  }).map((h,i) => i === 2 ? h + testCard(7) : i === 4 ? h + testCard(8) : h).join('') + `<div class="ch"><span class="chn">Ôn tổng</span><h3>Ôn tập tất cả các chương</h3>
+  <p class="meta">${Q.length} câu · biết đúng sai ngay</p>
+  <div class="acts"><button class="pri" data-a="all">Ôn tổng ${Q.length} câu</button></div></div>`;
+  window.scrollTo(0,0);
+}
+const startTest = t => start('exam', t, shuf(testPool(t)).slice(0,50), examMin(50));
+$('#chs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-a]'); if (!b || b.disabled) return;
+  const c = Number(b.dataset.c), a = b.dataset.a;
+  if (a === 'all') startAll(); else if (a === 'test') startTest(c); else if (a === 'wrong') startWrong(c); else startChapter(a, c);
+});
+$('#lgForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#lgName').value.trim().replace(/\s+/g, ' '), pw = $('#lgPw').value;
+  if (!name) { $('#lgErr').textContent = 'Vui lòng nhập họ và tên.'; $('#lgName').focus(); return; }
+  const cls = $('#lgCls').value.trim().toUpperCase();
+  if (!cls) { $('#lgErr').textContent = 'Vui lòng nhập lớp.'; $('#lgCls').focus(); return; }
+  if (btoa(pw) !== PW) { $('#lgErr').textContent = 'Mật khẩu không đúng. Em hãy thử lại.'; $('#lgPw').value = ''; $('#lgPw').focus(); return; }
+  S.name = name; S.cls = cls; save(); authed = true;
+  try { sessionStorage.setItem('thAuth', '1'); } catch(e) {}
+  home();
+});
+$('#logout').addEventListener('click', () => {
+  const out = () => { authed = false; try { sessionStorage.removeItem('thAuth'); } catch(e) {} home(); };
+  if (run && run.mode === 'exam') confirmBox('Đăng xuất sẽ huỷ bài kiểm tra đang làm. Em chắc chứ?', out); else out();
+});
+$('#nm').addEventListener('input', e => { S.name = e.target.value.trim(); save(); $('#who').textContent = S.name ? 'Xin chào, ' + S.name : ''; });
+
+function start(mode, ch, list, minutes){
+  run = {mode, ch, list: list.map(q => ({...q, order: shuf([0,1,2,3]), pick:null})), i:0, end: minutes ? Date.now() + minutes*60000 : 0, minutes};
+  $('#home').hidden = true; $('#result').hidden = true; $('#quiz').hidden = false;
+  $('#qMode').textContent = chName(ch) + ' · ' + MODE[mode];
+  $('#qTimer').hidden = !minutes; $('#qSubmit').hidden = mode === 'wrong'; $('#grid').hidden = mode === 'wrong';
+  clearInterval(tick);
+  if (minutes) { tick = setInterval(timer, 1000); timer(); }
+  show(); window.scrollTo(0,0);
+}
+function startChapter(mode, ch){ const l = shuf(byCh(ch)); start(mode, ch, l, mode === 'exam' ? examMin(l.length) : 0); }
+function startWrong(ch){
+  const l = shuf(byCh(ch).filter(q => q.id in S.wrong));
+  if (!l.length) return home();
+  start('wrong', ch, l);
+}
+
+function timer(){
+  const left = Math.max(0, run.end - Date.now());
+  const m = Math.floor(left/60000), s = Math.floor(left/1000) % 60;
+  $('#qTimer').textContent = m + ':' + String(s).padStart(2,'0');
+  if (!left) finish(true);
+}
+
+function show(){
+  const it = run.list[run.i], ex = run.mode === 'exam', answered = it.pick !== null;
+  $('#qTag').textContent = 'Câu ' + (run.i+1) + ' · ' + LV[it.w];
+  $('#qTag').className = 'tag l' + it.w;
+  $('#qText').textContent = it.q;
+  $('#qCode').hidden = !it.c; $('#qCode code').textContent = it.c;
+  $('#qAns').innerHTML = it.order.map((o,k) => {
+    let cls = '';
+    if (answered && !ex) cls = o === 0 ? 'ok' : (it.pick === o ? 'no' : '');
+    if (ex && it.pick === o) cls = 'pick';
+    return `<button data-o="${o}" class="${cls}" ${answered && !ex ? 'disabled' : ''}><b>${L[k]}</b><span>${esc(it.a[o])}</span></button>`;
+  }).join('');
+  const e = $('#expl');
+  if (answered && !ex) {
+    const right = it.pick === 0, k = it.order.indexOf(0);
+    e.hidden = false; e.className = right ? 'good' : 'bad';
+    e.innerHTML = `<strong><span class="ic" aria-hidden="true">${right ? '✓' : '✕'}</span><span>${right ? 'Chính xác! Em trả lời đúng.' : 'Sai rồi. Đáp án đúng là ' + L[k] + ': ' + esc(it.a[0])}</span></strong>${it.g ? '<span class="why"><b>Giải thích:</b> ' + esc(it.g) + '</span>' : ''}`;
+  } else { e.hidden = true; e.className = ''; }
+  const n = run.list.length, doneN = run.list.filter(x => x.pick !== null).length;
+  $('#qProg i').style.width = (doneN/n*100) + '%';
+  $('#qCount').textContent = (run.i+1) + '/' + n;
+  $('#qPrev').disabled = run.i === 0; $('#qPrev').style.opacity = run.i === 0 ? .4 : 1;
+  const lastQ = run.i === n-1;
+  $('#qNext').textContent = lastQ ? 'Xem kết quả' : 'Câu tiếp →';
+  $('#qNext').hidden = run.mode === 'exam' && lastQ;
+  if (run.mode !== 'wrong') $('#grid').innerHTML = run.list.map((x,j) => `<button data-j="${j}" class="${x.pick !== null ? 'done' : ''} ${j === run.i ? 'cur' : ''}" aria-label="Câu ${j+1}">${j+1}</button>`).join('');
+}
+
+function pick(o){
+  const it = run.list[run.i];
+  if (run.mode !== 'exam' && it.pick !== null) return;
+  it.pick = o;
+  if (run.mode !== 'exam') record(it);
+  show();
+  if (run.mode !== 'exam') feedback(o === 0);
+}
+const reduceMotion = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e) { return false; } };
+let fxRaf = 0;
+function feedback(right){
+  const e = $('#expl'), rm = reduceMotion();
+  try { e.scrollIntoView({block:'nearest', behavior: rm ? 'auto' : 'smooth'}); } catch(_) {}
+  if (rm) return;
+  if (right) fireworks();
+  else {
+    const c = document.querySelector('.qcard'), f = $('#flash');
+    c.classList.remove('shake'); f.classList.remove('on'); void c.offsetWidth;
+    c.classList.add('shake'); f.classList.add('on');
+  }
+}
+function fireworks(){
+  const cv = $('#fx'), ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const W = window.innerWidth, H = window.innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  cancelAnimationFrame(fxRaf);
+  const cols = ['#ff5d73','#ffc857','#5fd08e','#6cb6ff','#c792ea','#ff9f43'], N = 5;
+  let ps = [], launched = 0; const t0 = performance.now();
+  const burst = () => {
+    const x = W*(.15 + Math.random()*.7), y = H*(.12 + Math.random()*.4), c = cols[Math.floor(Math.random()*cols.length)];
+    for (let i = 0; i < 90; i++) {
+      const a = Math.random()*Math.PI*2, s = 1.5 + Math.random()*5.5;
+      ps.push({x, y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, life:1, d:.011 + Math.random()*.012, c: Math.random() < .25 ? '#ffffff' : c, r:1.6 + Math.random()*1.6});
+    }
+  };
+  const frame = t => {
+    const el = t - t0;
+    while (launched < N && el > launched*240) { burst(); launched++; }
+    ctx.clearRect(0, 0, W, H); ctx.lineCap = 'round';
+    ps = ps.filter(p => p.life > 0);
+    for (const p of ps) {
+      const px = p.x, py = p.y;
+      p.vx *= .985; p.vy = p.vy*.985 + .07; p.x += p.vx; p.y += p.vy; p.life -= p.d;
+      ctx.globalAlpha = Math.max(p.life, 0); ctx.strokeStyle = p.c; ctx.lineWidth = p.r;
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    if (ps.length || launched < N) fxRaf = requestAnimationFrame(frame); else ctx.clearRect(0, 0, W, H);
+  };
+  fxRaf = requestAnimationFrame(frame);
+}
+function record(it){
+  const ok = it.pick === 0;
+  S.done[it.id] = ok;
+  if (ok) delete S.wrong[it.id]; else S.wrong[it.id] = (S.wrong[it.id] || 0) + 1;
+  save();
+}
+$('#qAns').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) pick(Number(b.dataset.o)); });
+$('#grid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { run.i = Number(b.dataset.j); show(); } });
+function next(){
+  if (run.i < run.list.length-1) { run.i++; show(); window.scrollTo({top:0}); }
+  else if (run.mode !== 'exam') finish(false);
+}
+$('#qNext').addEventListener('click', next);
+$('#qPrev').addEventListener('click', () => { if (run.i > 0) { run.i--; show(); } });
+const confirmBox = (msg, yes) => {
+  const old = document.getElementById('cfm'); if (old) old.remove();
+  const d = document.createElement('div'); d.id = 'cfm';
+  d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:9;padding:16px';
+  d.innerHTML = `<div style="background:var(--bg);color:var(--ink);border-radius:16px;padding:22px;max-width:420px;width:100%"><p style="margin:0 0 16px;font-weight:600"></p><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="sec" data-a="0">Quay lại</button><button class="pri" data-a="1">Đồng ý</button></div></div>`;
+  d.querySelector('p').textContent = msg;
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { d.remove(); if (b.dataset.a === '1') yes(); } else if (e.target === d) d.remove(); });
+  document.body.appendChild(d); d.querySelector('[data-a="1"]').focus();
+};
+$('#qSubmit').addEventListener('click', () => {
+  const left = run.list.filter(x => x.pick === null).length;
+  confirmBox(left ? `Em còn ${left} câu chưa trả lời. Vẫn nộp bài?` : 'Nộp bài ngay?', () => finish(false));
+});
+$('#qQuit').addEventListener('click', () => {
+  if (run.mode === 'exam') confirmBox('Thoát sẽ huỷ bài kiểm tra này. Em chắc chứ?', home);
+  else if (run.mode === 'practice') confirmBox('Kết thúc bài ôn tập và xem kết quả? Câu chưa làm được tính là sai.', () => finish(false));
+  else if (run.list.some(x => x.pick !== null)) finish(false); else home();
+});
+document.addEventListener('keydown', e => {
+  if ($('#quiz').hidden || document.getElementById('cfm') || e.target.tagName === 'INPUT') return;
+  const k = e.key.toUpperCase();
+  let idx = 'ABCD'.indexOf(k); if (idx < 0) idx = '1234'.indexOf(k);
+  if (idx >= 0 && k.length === 1) { pick(run.list[run.i].order[idx]); }
+  else if (e.key === 'Enter') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowRight') next();
+  else if (e.key === 'ArrowLeft' && run.i > 0) { run.i--; show(); }
+});
+
+function finish(timeUp){
+  clearInterval(tick);
+  const r = run;
+  if (r.mode === 'exam') r.list.forEach(it => { if (it.pick !== null) record(it); });
+  const done = r.mode === 'wrong' ? r.list.filter(x => x.pick !== null) : r.list;
+  const nOk = done.filter(x => x.pick === 0).length;
+  const score = done.length ? Math.round(nOk/done.length*100)/10 : 0;
+  last = {r, score, nOk, n: done.length, timeUp, when: new Date()};
+  $('#quiz').hidden = true; $('#result').hidden = false;
+  $('#rScore').innerHTML = esc(score.toFixed(1).replace('.', ',')) + '<small>/10</small>';
+  const msg = score >= 8 ? 'Rất tốt!' : score >= 6.5 ? 'Khá rồi, cố thêm chút nữa!' : score >= 5 ? 'Đạt, nhưng cần ôn thêm.' : 'Cần ôn tập thêm.';
+  $('#rHead').textContent = (timeUp ? 'Hết giờ. ' : '') + msg;
+  $('#rSub').textContent = `${chName(r.ch)} · ${MODE[r.mode]} · Đúng ${nOk}/${done.length} câu` + (r.mode !== 'wrong' ? ` (${r.list.filter(x=>x.pick===null).length} câu bỏ trống)` : '') + ' · Mỗi câu có điểm như nhau.';
+  $('#rLv').innerHTML = [1,2,3].map(w => {
+    const g = done.filter(x => x.w === w); if (!g.length) return '';
+    const ok = g.filter(x => x.pick === 0).length;
+    return `<div class="lvrow"><span>${LV[w]}</span><div class="t"><i style="width:${ok/g.length*100}%"></i></div><span>${ok}/${g.length}</span></div>`;
+  }).join('');
+  review('wrong');
+  report();
+  window.scrollTo(0,0);
+}
+
+// Dán địa chỉ Web app (kết thúc bằng /exec) vào giữa hai dấu nháy dưới đây
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxsqOu0uuUil2f4s3vAJ8S9YbZhqPsHzzbrQwFHZQK0PAYuju2rP2WhBH9qQBDoa4WX/exec';
+const QKEY = 'onTapTinHoc.queue';
+let queue = [], sending = false;
+try { queue = JSON.parse(localStorage.getItem(QKEY)) || []; } catch(e) {}
+const saveQueue = () => { try { localStorage.setItem(QKEY, JSON.stringify(queue)); } catch(e) {} };
+const status = t => $('#sent').textContent = t;
+function report(){
+  const r = last.r, type = r.mode === 'exam' && r.ch === 7 ? 'KT1' : r.mode === 'exam' && r.ch === 8 ? 'KT2' : r.mode === 'practice' && r.ch === 9 ? 'ON' : '';
+  status('');
+  if (!type) return;
+  queue.push({id: Date.now() + '-' + Math.random().toString(36).slice(2), type, name: S.name, cls: S.cls, correct: last.nOk, total: last.n, score: last.score});
+  saveQueue(); flush();
+}
+async function flush(){
+  if (sending || !queue.length) return;
+  if (!SHEET_URL) return status('Chưa cài đặt địa chỉ nhận điểm.');
+  sending = true; status('Đang gửi điểm…');
+  try {
+    while (queue.length) {
+      const res = await fetch(SHEET_URL, {method:'POST', body: JSON.stringify(queue[0])});
+      if ((await res.text()) !== 'OK') throw new Error('fail');
+      queue.shift(); saveQueue();
+    }
+    status('✓ Đã gửi điểm cho giáo viên.');
+  } catch(e) { status('Chưa gửi được điểm. Điểm được giữ trên máy này và sẽ gửi lại khi có mạng và mở trang.'); }
+  sending = false;
+}
+window.addEventListener('online', flush);
+setTimeout(flush, 0);
+
+function review(f){
+  const items = last.r.list.map((x,i) => ({x, n:i+1})).filter(({x}) => f === 'all' ? true : x.pick !== 0 && (last.r.mode !== 'wrong' || x.pick !== null));
+  $('#rList').innerHTML = `<h3>Xem lại bài làm</h3><div id="rFilter"><button class="chip" data-f="wrong" aria-pressed="${f==='wrong'}">Câu sai / bỏ trống</button><button class="chip" data-f="all" aria-pressed="${f==='all'}">Tất cả</button></div>` +
+    (items.length ? items.map(({x,n}) => `<div class="rv"><div class="q">Câu ${n} (${LV[x.w]}): ${esc(x.q)}</div>` + (x.c ? `<pre>${esc(x.c)}</pre>` : '') +
+      (x.pick === null ? '<div class="y">Em chưa trả lời câu này.</div>' : x.pick !== 0 ? `<div class="y">Em chọn: ${esc(x.a[x.pick])}</div>` : '') +
+      `<div class="c">Đáp án đúng: ${esc(x.a[0])}</div><div class="g">${esc(x.g)}</div></div>`).join('')
+      : '<p>Em làm đúng tất cả các câu. Tuyệt vời!</p>');
+}
+$('#rList').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) review(b.dataset.f); });
+$('#rHome').addEventListener('click', home);
+$('#rAgain').addEventListener('click', () => {
+  const r = last.r;
+  if (r.ch === 9 && r.mode !== 'wrong') startAll(); else if (T[r.ch]) startTest(r.ch); else if (r.mode === 'wrong') startWrong(r.ch); else startChapter(r.mode, r.ch);
+});
+$('#rCopy').addEventListener('click', () => {
+  const r = last.r, d = last.when;
+  const t = `${S.name || '(chưa nhập tên)'} – Tin học – ${T[r.ch] ? T[r.ch].name + ' (chương ' + T[r.ch].range + ')' : chName(r.ch) + ': ' + CH[r.ch]} – ${MODE[r.mode]}` +
+    ` – Điểm ${last.score.toFixed(1)}/10 – Đúng ${last.nOk}/${last.n} câu – ${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const ok = () => { $('#copied').hidden = false; setTimeout(() => $('#copied').hidden = true, 2500); };
+  try { navigator.clipboard.writeText(t).then(ok, () => fallback(t, ok)); } catch(e) { fallback(t, ok); }
+});
+function fallback(t, ok){
+  const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+  try { document.execCommand('copy'); ok(); } catch(e) {} a.remove();
+}
+$('#reset').addEventListener('click', () => confirmBox('Xoá toàn bộ tiến độ và danh sách câu sai trên máy này?', () => { S = {name:S.name, done:{}, wrong:{}}; save(); home(); }));
+home();
+}
+</script>
+
+
+</body></html>
